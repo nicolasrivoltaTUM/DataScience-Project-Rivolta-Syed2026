@@ -53,22 +53,27 @@ Link: https://www.kaggle.com/datasets/yasserh/instacart-online-grocery-basket-an
 | File | One row is | Rows | Key columns | Used for |
 |---|---|---|---|---|
 | `orders.csv` | one order | 3,421,083 | order_id, user_id, eval_set, order_number, order_dow, order_hour_of_day, days_since_prior_order | user IDs (split), order context, user history |
-| `order_products__train.csv` | one product in a user's **last** order | 1,384,617 (131,209 orders) | order_id, product_id, add_to_cart_order, reordered | baskets, network, evaluation, SQ5 |
-| `order_products__prior.csv` | one product in a user's **earlier** orders | ~32.4 million | same as train | SQ6 (user history), optional larger network |
+| `order_products__train.csv` | one product in a user's **last** order | 1,384,617 (131,209 orders) | order_id, product_id, add_to_cart_order, reordered | not used (see decision below) |
+| `order_products__prior.csv` | one product in a user's **earlier** orders | 32,434,489 (3,214,874 orders) | same as train | **all analyses**: baskets, network, evaluation, SQ5, SQ6 |
 | `products.csv` | one product | 49,688 | product_id, product_name, aisle_id, department_id | names, catalogue structure |
 | `aisles.csv` | one aisle | 134 | aisle_id, aisle | catalogue grouping (fine) |
 | `departments.csv` | one department | 21 | department_id, department | catalogue grouping (coarse) |
 
 Joins: `orders ←order_id→ order_products ←product_id→ products → aisles, departments`.
 
-### 4.2 Key facts (verified on the files)
+**Decision (Dec 12): all analyses use `order_products__prior.csv`.** The prior file holds every earlier basket of every user (about 2.57 million baskets for the 80% training users) instead of one last basket per user (131k). Pair counts and lift values are therefore much more stable. 905 of the top 1,000 products are the same in both files. Report sentence: *"We build all analyses on the prior orders (2.57M baskets for training users) rather than the single last basket per user, for more robust co-purchase estimates."*
 
-- 206,209 users; each has 4–100 orders.
-- Median basket size **9** products (mean 10.6).
-- **59.9%** of basket items are reorders; for users on their 46th order it is 81.1%. Buying is habitual, so co-purchase patterns are stable.
-- Produce is ~30% of all purchased items, dairy & eggs ~17%: produce will dominate the network.
-- **Top 1,000 products cover 52.6% of all basket lines** (each was bought at least 231 times in the train file). Top 5,000 cover 80.4%. *(The submitted proposal said "≈80%" for the top 1,000; this is wrong and must be corrected in Milestone 2.)*
-- ~25,000 of the 39,123 products appearing in train baskets were bought fewer than 10 times.
+### 4.2 Key facts (prior file, 80% training users; verified in the notebook, Dec 12)
+
+- 206,209 users; split 80/20 by user: 164,967 training users, 41,242 test users, no overlap.
+- Training users: 2,568,236 baskets, 25,884,247 basket lines, 49,618 distinct products.
+- Median basket size **8** products (mean 10.1, max 145).
+- **58.9%** of basket items are reorders (63.0% if each user's first order, where `reordered` is always 0, is excluded). The rate rises with order number (27% on order 2, 64% on order 10). Buying is habitual, so co-purchase patterns are stable.
+- Produce is 29% of all purchased items, dairy & eggs 17%: produce will dominate the network. Among the top 1,000 products, produce + dairy are 495 (49.5%).
+- Only **19 of the 21 departments** appear in the top 1,000 products, several with just 1–2 products.
+- **Top 1,000 products cover 54.0% of all basket lines** (product #1,000 is still bought 4,351 times). Top 250: 33.4%, top 500: 42.9%, top 2,000: 66.0%, top 5,000: 81.5%. The top 1,000 chosen on training users cover 53.9% of the test users' lines. *(The submitted proposal said "≈80%" for the top 1,000; this is wrong and must be corrected in Milestone 2.)*
+- 9,126 of 49,618 products (18.4%) were bought fewer than 10 times; together they are only 0.19% of basket lines.
+- For reference, the old train-file numbers were: top-1,000 coverage 52.6% (#1,000 bought 231 times), median basket 9, reorder rate 59.9%.
 
 ### 4.3 Quirks and limits
 
@@ -93,7 +98,7 @@ Joins: `orders ←order_id→ order_products ←product_id→ products → aisle
 - **Centrality:** degree (number of partners → anchors), closeness (few steps to everyone), betweenness (lies on shortest paths between others → bridges between missions).
 - **Basket coverage:** share of a basket's products that a store stocks; a basket is **served** if coverage ≥ 80%.
 
-**Pilot result (top 250 products, train baskets):** 8 communities, modularity 0.51, NMI with departments 0.34 vs 0.10 on average for 1,000 shuffles (max 0.14), so p < 0.001. Communities follow the catalogue more than chance but only partly. To be repeated on the full setup.
+**Pilot result (top 250 products, train-file baskets; not directly comparable now that we use the prior file):** 8 communities, modularity 0.51, NMI with departments 0.34 vs 0.10 on average for 1,000 shuffles (max 0.14), so p < 0.001. Communities follow the catalogue more than chance but only partly. To be repeated on the full setup.
 
 ---
 
@@ -104,7 +109,7 @@ All steps use **pandas, NumPy, SciPy, NetworkX, scikit-learn, matplotlib/seaborn
 ### Step 0. Data preparation
 1. Load the six CSVs from `data/` (relative path, never a personal path).
 2. Merge baskets with products, aisles, departments; count rows before and after each merge.
-3. **Split users 80/20** (`GroupShuffleSplit`, group = user_id, fixed seed). Build everything on the 80%; evaluate SQ2, SQ4, SQ5 on the 20%. This is a split by **user**, separate from Instacart's prior/train split.
+3. **Split users 80/20** (`GroupShuffleSplit`, group = user_id, fixed seed). Build everything on the 80%; evaluate SQ2, SQ4, SQ5 on the 20%. This is a split by **user**, separate from Instacart's prior/train split. All baskets come from the prior file.
 4. Keep the **top 1,000 products** by number of training baskets (robustness check: top 2,000).
 
 ### Step 1. EDA
@@ -112,7 +117,8 @@ Basket size, product popularity (long tail), department shares, reorder rate, **
 
 ### Step 2. Build the co-purchase network
 - Baskets × products 0/1 sparse matrix `X`; co-occurrence `X.T @ X`; lift from counts.
-- Keep edges with lift ≥ threshold and co-count ≥ k (start: lift ≥ 3.5, k ≥ 15; tune from EDA; second threshold for robustness).
+- Keep edges with lift ≥ threshold and co-count ≥ k (start: lift ≥ 3.5; tune from EDA; second threshold for robustness).
+- **k must be re-justified for the prior file.** With 2.57M baskets, k = 15 barely filters: at lift ≥ 3.5, k = 15 keeps about 25.6k edges and k = 50 about 22.7k, so lift does most of the work. Choose k from the lift / co-count distribution (EDA 2.5), not from the old train-file value.
 - Report nodes, edges, density, giant component; compare clustering and path length with a random (Erdős–Rényi) graph of the same size.
 
 ### SQ1. Communities vs catalogue
@@ -125,7 +131,8 @@ Basket size, product popularity (long tail), department shares, reorder rate, **
 ### SQ2. Groups per basket
 - For each held-out basket, count distinct groups among its top-N products under: communities, departments, random grouping with the same group sizes (repeat 100×).
 - **Fair comparison:** tune Louvain resolution to ≈ 21 communities (same as departments).
-- Paired Wilcoxon signed-rank test (community vs department on the same baskets); report median difference.
+- Paired Wilcoxon signed-rank test (community vs department); report median difference.
+- **Aggregate per user first** (e.g. each test user's mean number of groups per basket), because one user's many prior baskets are not independent. A test on all baskets would overstate significance.
 
 ### SQ3. Centrality
 - Degree, closeness, betweenness (`nx.*_centrality`).
@@ -135,10 +142,11 @@ Basket size, product popularity (long tail), department shares, reorder rate, **
 - Strategies for choosing N products: **popularity** (baseline), **centrality**, **community-based** (each community gets shelf share proportional to its basket usage; inside it, most central products first).
 - For N = 300, 500, 1,000: share of held-out baskets with ≥ 80% coverage (also full coverage).
 - Output: coverage curves (one per strategy) → best strategy, sensible store size, product list.
-- Popularity baseline already measured on held-out users: N=300 → 5.1% baskets served, N=500 → 8.8%, N=1,000 → 17.5% (items covered 34.9%, 41.9%, 52.6%).
+- Popularity baseline measured earlier on the **train file** (to be redone on prior baskets): N=300 → 5.1% baskets served, N=500 → 8.8%, N=1,000 → 17.5% (items covered 34.9%, 41.9%, 52.6%).
+- Confidence intervals and tests: bootstrap or aggregate **by user**, not by basket.
 
 ### SQ5 [ML]. Does community help predict reorders?
-- **Target:** `reordered` for items of top-N products in held-out baskets.
+- **Target:** `reordered` for items of top-N products in held-out (prior) baskets. **Drop each user's first order**, where `reordered` is always 0 by definition (6.4% of lines).
 - **Shared features:** cart position (absolute and relative), basket size, order number, days since prior order, product popularity.
 - **Models:** baseline (shared features) vs + department vs + community (same number of groups, ≈ 21), each with logistic regression and gradient boosting.
 - **Metrics:** ROC-AUC, F1 (+ PR-AUC); confidence intervals by bootstrapping test users.
@@ -146,7 +154,7 @@ Basket size, product popularity (long tail), department shares, reorder rate, **
 - A null result (no gain) is informative.
 
 ### SQ6 [ML]. Shopper segments
-- Needs **`order_products__prior.csv`** (one basket per user is too little).
+- Uses **`order_products__prior.csv`**, like the rest of the project (one basket per user would be too little).
 - User vector = share of each user's purchases in each community (normalised to sum 1); comparison: department vectors with the same dimension.
 - K-means for k = 5–10; choose k with elbow + silhouette + interpretability.
 - Evaluate: stability across seeds (ARI), interpretability (name each segment), and whether segments differ in held-out behaviour (e.g. next basket composition, reorder rate). Silhouette alone is not a fair comparison across feature spaces.
