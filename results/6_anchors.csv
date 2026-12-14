@@ -1,4 +1,4 @@
-,product_name,department,community,n_baskets,partners,betweenness,participation
+product_id,product_name,department,community,n_baskets,partners,betweenness,participation
 17652,Air Chilled Breaded Chicken Breast Nuggets,frozen,2,6718,80,0.0238412427697184,0.45062500000000005
 10761,Organic Yokids Lemonade/Blueberry Variety Pack Yogurt Squeezers Tubes,dairy eggs,2,5031,74,0.013690685995246579,0.37655222790357923
 9598,Gogo Squeez Organic Apple Strawberry Applesauce on the Go,canned goods,2,4430,69,0.011088487483798233,0.286914513757614

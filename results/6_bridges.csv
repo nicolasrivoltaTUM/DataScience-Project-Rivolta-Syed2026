@@ -1,4 +1,4 @@
-,product_name,department,community,n_baskets,partners,betweenness,participation
+product_id,product_name,department,community,n_baskets,partners,betweenness,participation
 14999,Grade A Large Brown Eggs,dairy eggs,1,5170,62,0.04011763503863533,0.5182101977107181
 19816,Sonoma Traditional Flour Tortillas 10 Count,bakery,4,6205,59,0.028465632463871883,0.5280091927607009
 17652,Air Chilled Breaded Chicken Breast Nuggets,frozen,2,6718,80,0.0238412427697184,0.45062500000000005

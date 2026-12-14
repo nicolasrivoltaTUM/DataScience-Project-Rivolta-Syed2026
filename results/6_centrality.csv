@@ -1,4 +1,4 @@
-,product_name,department,community,n_baskets,partners,degree,closeness,betweenness,participation,closeness (1/lift),betweenness (1/lift)
+product_id,product_name,department,community,n_baskets,partners,degree,closeness,betweenness,participation,closeness (1/lift),betweenness (1/lift)
 33120,Organic Egg Whites,dairy eggs,7,15304,3,0.003003003003003003,0.24024024024024024,0.0001045707006608921,0.6666666666666667,1.5955509168400135,6.218643493192591e-05
 28985,Michigan Organic Kale,produce,0,53631,5,0.005005005005005005,0.22069916806758913,0.0,0.0,1.4899386182170296,0.0
 9327,Garlic Powder,pantry,0,5025,3,0.003003003003003003,0.2515055950170454,3.879447874432082e-06,0.4444444444444444,2.0757072846815023,0.0
