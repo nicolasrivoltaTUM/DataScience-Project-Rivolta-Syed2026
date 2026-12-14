@@ -1,0 +1,19 @@
+community,products,share_of_products,share_of_purchases,departments,main_department,main_department_share,top_products
+0,131,0.131,0.16153823544913137,13,produce,0.5267175572519084,Organic Yellow Onion; Organic Garlic; Organic Zucchini; Organic Lemon; Yellow Onions
+1,131,0.131,0.12803086705758704,13,dairy eggs,0.3053435114503817,Banana; Seedless Red Grapes; Organic Half & Half; Organic Blackberries; 100% Whole Wheat Bread
+2,122,0.122,0.07241893188876297,13,dairy eggs,0.32786885245901637,Organic Whole String Cheese; Large Alfresco Eggs; Organic Reduced Fat Milk; Organic Sticks Low Moisture Part Skim Mozzarella String Cheese; Total Greek Strained Yogurt
+3,86,0.086,0.10189435738956995,7,produce,0.6511627906976745,Organic Avocado; Large Lemon; Limes; Cucumber Kirby; Organic Baby Carrots
+4,81,0.081,0.0916780901830511,8,produce,0.35802469135802467,Organic Hass Avocado; Organic Grape Tomatoes; Organic Cucumber; Half & Half; Organic Red Bell Pepper
+5,77,0.077,0.07609402770291816,11,produce,0.44155844155844154,Strawberries; Organic Blueberries; Raspberries; Spring Water; Hass Avocados
+6,62,0.062,0.07929749897397527,7,frozen,0.3548387096774194,Organic Baby Spinach; Organic Whole Milk; Organic Raspberries; Organic Unsweetened Almond Milk; Blueberries
+7,58,0.058,0.0372506155612071,8,dairy eggs,0.22413793103448276,Uncured Genoa Salami; Whipped Cream Cheese; Organic Roasted Turkey Breast; Organic Bread with 21 Whole Grains; Organic Egg Whites
+8,43,0.043,0.028741350302186542,6,snacks,0.6976744186046512,Original Hummus; Total 0% Greek Yogurt; Lightly Salted Baked Snap Pea Crisps; Organic Baby Rainbow Carrots; Roasted Red Pepper Hummus
+9,40,0.04,0.028778536771088895,7,beverages,0.4,Unsweetened Almondmilk; 100% Raw Coconut Water; Italian Sparkling Mineral Water; 100% Recycled Paper Towels; Unsweetened Vanilla Almond Milk
+10,46,0.046,0.10090905898853805,1,produce,1.0,Bag of Organic Bananas; Organic Strawberries; Organic Fuji Apple; Apple Honeycrisp Organic; Honeycrisp Apple
+11,36,0.036,0.0324575657694549,5,dairy eggs,0.5277777777777778,Organic Baby Arugula; Extra Virgin Olive Oil; Unsalted Butter; Feta Cheese Crumbles; Sharp Cheddar Cheese
+12,24,0.024,0.017644621931964352,1,dairy eggs,1.0,Total 2% with Strawberry Lowfat Greek Strained Yogurt; Total 0% Nonfat Greek Yogurt; Total 2% All Natural Greek Strained Yogurt with Honey; Total 2% Lowfat Greek Strained Yogurt With Blueberry; Total 2% Lowfat Greek Strained Yogurt with Peach
+13,20,0.02,0.010701979700335701,5,beverages,0.55,Sparkling Natural Mineral Water; Natural Artesian Water; Ginger Ale; Natural Artisan Water; Original Rice Pilaf Mix
+14,15,0.015,0.01785429640662145,1,beverages,1.0,Sparkling Water Grapefruit; Lime Sparkling Water; Sparkling Lemon Water; Pure Sparkling Water; Peach Pear Flavored Sparkling Water
+15,11,0.011,0.006929698479953025,2,dairy eggs,0.9090909090909091,"Icelandic Style Skyr Blueberry Non-fat Yogurt; Vanilla Skyr Nonfat Yogurt; Non Fat Raspberry Yogurt; Yogurt, Strained Low-Fat, Coconut; Nonfat Icelandic Style Strawberry Yogurt"
+16,10,0.01,0.0044146774706707815,1,frozen,1.0,Chocolate Ice Cream; Vanilla Ice Cream; Chocolate Chip Cookie Dough Ice Cream; Mediterranean Mint Gelato; Sea Salt Caramel Gelato
+17,7,0.007,0.003365589972983315,1,dairy eggs,1.0,Strawberry Rhubarb Yoghurt; Blueberry Yoghurt; Honey Yoghurt; Lemon Yogurt; Raspberry Yoghurt

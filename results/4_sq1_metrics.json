@@ -1,0 +1,37 @@
+{
+  "lift_min": 5.0,
+  "k_min": 50,
+  "resolution": 1.4,
+  "communities": 18,
+  "modularity": 0.7267798720192898,
+  "similarity": [
+    {
+      "catalogue level": "department",
+      "groups": 19,
+      "NMI": 0.3163385352696329,
+      "ARI": 0.10649333439353116
+    },
+    {
+      "catalogue level": "aisle",
+      "groups": 91,
+      "NMI": 0.4293027164106201,
+      "ARI": 0.13315388982046958
+    }
+  ],
+  "permutation_test": [
+    {
+      "catalogue level": "department",
+      "real NMI": 0.3163385352696329,
+      "shuffled NMI (mean)": 0.05528091306202498,
+      "shuffled NMI (max)": 0.06809235234419188,
+      "p-value": 0.000999000999000999
+    },
+    {
+      "catalogue level": "aisle",
+      "real NMI": 0.4293027164106201,
+      "shuffled NMI (mean)": 0.1671681619997615,
+      "shuffled NMI (max)": 0.18372489864110453,
+      "p-value": 0.000999000999000999
+    }
+  ]
+}
